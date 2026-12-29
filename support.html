@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — Abyss Slayer</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <style>
+    :root {
+      --bg1: #0b0a10;
+      --bg2: #171322;
+      --card: rgba(21, 19, 28, 0.94);
+      --border: rgba(231, 197, 132, 0.24);
+      --gold: #e7c584;
+      --crimson: #e84552;
+      --cyan: #7fcdeb;
+      --text: #f3efe8;
+      --muted: #a7a1b2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(168, 44, 54, 0.18), transparent 45%), linear-gradient(155deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 10, 16, 0.86);
+      border-bottom: 1px solid rgba(231, 197, 132, 0.22);
+    }
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 15.5px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(231, 197, 132, 0.72);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .lang-select {
+      background: rgba(31, 28, 40, 0.96);
+      color: var(--gold);
+      border: 1px solid rgba(231, 197, 132, 0.45);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .wrap { padding: 30px 16px 60px; }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+    h1 { margin: 0 0 6px; font-size: 27px; color: var(--gold); }
+    .subtitle { color: var(--crimson); font-size: 14.5px; font-weight: 600; margin-bottom: 22px; }
+    h2 {
+      font-size: 18px;
+      margin: 26px 0 12px;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(231, 197, 132, 0.18);
+      padding-bottom: 6px;
+    }
+    .faq-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(231, 197, 132, 0.16);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+    }
+    .faq-q { font-weight: 700; color: var(--gold); margin-bottom: 4px; font-size: 15.5px; }
+    .faq-a { margin: 0; font-size: 14.5px; color: var(--text); }
+    .contact-box {
+      background: rgba(168, 44, 54, 0.14);
+      border: 1px solid rgba(231, 197, 132, 0.44);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body data-page="support">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="Abyss Slayer Icon" />
+        <span data-i18n="brandName">Abyss Slayer</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="support.html" class="active" data-i18n="navSupport">Support</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="setWebLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main class="container">
+      <h1 data-i18n="supTitle">Support &amp; FAQ — Abyss Slayer</h1>
+      <div class="subtitle" data-i18n="supSub">Official Player Support &amp; Frequently Asked Questions</div>
+
+      <h2 data-i18n="supFaqH">Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="q1">Q1: How do I restore my purchased cosmetic outfits on a new iPhone or after reinstalling?</div>
+        <p class="faq-a" data-i18n="a1">All 5 optional outfits are Apple App Store Non-Consumable account-wide unlocks—buy once and use across all 4 hero classes and all 10 character slots. Sign in with the same Apple Account, open the Costume Boutique from the Character Hall, World Map, or Armory top bar, and tap "Restore Purchases" to restore all owned outfits for free.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="q2">Q2: Do the optional outfits grant any combat stats or pay-to-win advantages?</div>
+        <p class="faq-a" data-i18n="a2">No! Every outfit in Abyss Slayer is 100% purely cosmetic with zero stat bonuses. All 4 hero classes, 100 stages across 10 realms, 3 difficulties (Normal / Hard / Abyss), Legendary loot drops, and uncapped +20+ gold enhancement are fully playable and clearable with zero in-app purchases.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="q3">Q3: How do I switch languages in the game?</div>
+        <p class="faq-a" data-i18n="a3">Abyss Slayer automatically follows your iPhone language across 13 supported languages (English, Traditional Chinese, Simplified Chinese, Japanese, Korean, Russian, Spanish, Portuguese, Thai, Indonesian, Turkish, French, German). You can also switch instantly anytime via the globe/language button on the Title Screen, Character Hall, World Map, or Pause menu.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="q4">Q4: How do Legendary drops and +11/+20 crimson weapon glow work?</div>
+        <p class="faq-a" data-i18n="a4">Choose your stage difficulty on the World Map: Normal (0% Boss Legendary), Hard (20% Boss Legendary), or Abyss (60% Boss Legendary). Enhancing weapons with in-game gold is safe through +10; at +11 and above, weapons awaken a crimson aura and phantom afterimage that intensifies every level up to maximum blood-crimson depth at +20+.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="q5">Q5: Is my save data backed up to an external server?</div>
+        <p class="faq-a" data-i18n="a5">No. To protect your privacy and allow 100% offline play, character progress is stored locally on your iPhone (included in standard iOS device backups). Purchased outfits remain permanently tied to your Apple Account and can always be restored via "Restore Purchases".</p>
+      </div>
+
+      <h2 data-i18n="supContactH">Contact Support</h2>
+      <div class="contact-box">
+        <div><strong data-i18n="supEmailLabel">Support Email:</strong> <a href="mailto:cqxrsupporter@163.com">cqxrsupporter@163.com</a></div>
+        <div style="margin-top: 6px; color: var(--muted);" data-i18n="supRespNote">Please include your iPhone model, iOS version, and app version (v1.0.0) when reporting a bug. We typically respond within 24–48 hours.</div>
+      </div>
+
+      <div class="nav">
+        <a href="index.html" data-i18n="backHome">← Back to Home</a>
+        <a href="privacy.html" data-i18n="goPrivacy">Privacy Policy →</a>
+      </div>
+    </main>
+  </div>
+  <script src="assets/i18n.js"></script>
+</body>
+</html>

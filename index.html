@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abyss Slayer — Offline Dark Gothic 2.5D Action RPG</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <style>
+    :root {
+      --bg1: #0b0a10;
+      --bg2: #161221;
+      --card: rgba(21, 19, 28, 0.92);
+      --border: rgba(231, 197, 132, 0.24);
+      --gold: #e7c584;
+      --crimson: #c63542;
+      --cyan: #7fcdeb;
+      --good: #7fd6a4;
+      --text: #f3efe8;
+      --muted: #a7a1b2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(168, 44, 54, 0.22), transparent 44%), radial-gradient(circle at 85% 15%, rgba(120, 70, 210, 0.16), transparent 45%), linear-gradient(160deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 10, 16, 0.86);
+      border-bottom: 1px solid rgba(231, 197, 132, 0.22);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(231, 197, 132, 0.72);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .lang-select {
+      background: rgba(31, 28, 40, 0.96);
+      color: var(--gold);
+      border: 1px solid rgba(231, 197, 132, 0.45);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 20px 70px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.56);
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 20px; }
+    }
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .hero-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      border: 2px solid rgba(231, 197, 132, 0.78);
+      box-shadow: 0 10px 26px rgba(198, 53, 66, 0.34);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--good);
+      background: rgba(127, 214, 164, 0.12);
+      border: 1px solid rgba(127, 214, 164, 0.34);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .tagline {
+      margin: 12px 0 20px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-primary {
+      background: linear-gradient(135deg, #b82e39, #8d1d27);
+      color: #ffefd0;
+      border: 1px solid rgba(231, 197, 132, 0.65);
+    }
+    .btn-secondary {
+      background: rgba(31, 28, 40, 0.95);
+      color: var(--gold);
+      border: 1px solid rgba(231, 197, 132, 0.36);
+    }
+    .hero-shot {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(231, 197, 132, 0.34);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+    .section-title {
+      margin: 42px 0 16px;
+      font-size: 22px;
+      color: var(--gold);
+      border-left: 4px solid var(--crimson);
+      padding-left: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--gold);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(231, 197, 132, 0.25);
+      display: block;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="Abyss Slayer Icon" />
+        <span data-i18n="brandName">Abyss Slayer</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active" data-i18n="navHome">Home</a>
+        <a href="support.html" data-i18n="navSupport">Support</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="setWebLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="hero-head">
+          <img class="hero-icon" src="assets/app-icon.png" alt="Abyss Slayer App Icon" />
+          <div>
+            <div class="pill" data-i18n="heroBadge">Offline Premium 2.5D Action RPG · Zero Ads</div>
+            <h1 data-i18n="heroTitle">Abyss Slayer</h1>
+          </div>
+        </div>
+        <p class="tagline" data-i18n="heroDesc">
+          Conquer 100 handcrafted stages across 10 dark gothic realms with 4 distinct awakened classes, tactile side-scrolling combos, uncapped +20 crimson weapon forging, and zero ads, gacha, or stamina timers. Optional outfits are 100% cosmetic only.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="support.html" data-i18n="ctaSupport">Support &amp; FAQ</a>
+          <a class="btn btn-secondary" href="privacy.html" data-i18n="ctaPrivacy">Privacy Policy</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-shot" src="assets/shot_title.jpg" alt="Abyss Slayer Promo Screen" />
+      </div>
+    </section>
+
+    <h2 class="section-title" data-i18n="featTitle">Core Features</h2>
+    <section class="grid-4">
+      <article class="card">
+        <h3 data-i18n="f1T">4 Distinct Awakened Classes</h3>
+        <p data-i18n="f1D">Master Crimson Slayer (Greatsword), Sky Archer (Spirit Bow), Abyss Gunner (Dual Revolvers), and Dragon Lancer (Dragon Spear) across up to 10 independent character slots.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f2T">100 Stages · 10 Realms · 3 Tiers</h3>
+        <p data-i18n="f2D">Battle through 12 branching dungeon layouts from Ruined Sanctum to Primordial Chaos across Normal, Hard, and Abyss difficulties with tactical Boss mechanics &amp; crowd control.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f3T">Legendary Loot &amp; +20 Crimson Glow</h3>
+        <p data-i18n="f3D">Farm 10-level milestone gear tiers up to LV.100 and enhance endlessly with in-game gold. Awaken crimson blade auras &amp; phantom afterimages from +11 to maximum blood-crimson depth at +20+.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f4T">100% Offline · 13 Languages</h3>
+        <p data-i18n="f4D">Play anytime with zero internet, zero ads, and zero data collection. Includes 5 optional purely-cosmetic account-wide outfits (zero stats) and instant 13-language switching.</p>
+      </article>
+    </section>
+
+    <h2 class="section-title" data-i18n="galTitle">In-Game Screenshots</h2>
+    <section class="gallery">
+      <img src="assets/shot_combat.jpg" alt="Crimson Slayer Ultimate Combat" />
+      <img src="assets/shot_boss.jpg" alt="Dragon Lancer Boss Battle" />
+      <img src="assets/shot_worldmap.jpg" alt="100-Stage Abyss World Map" />
+      <img src="assets/shot_armory.jpg" alt="Armory & +20 Weapon Enhancement" />
+    </section>
+
+    <footer>
+      <p>© 2026 CPSY · Abyss Slayer (v1.0.0) ·
+        <a href="support.html" data-i18n="navSupport">Support</a> ·
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a> ·
+        <a href="mailto:cqxrsupporter@163.com">cqxrsupporter@163.com</a>
+      </p>
+    </footer>
+  </main>
+  <script src="assets/i18n.js"></script>
+</body>
+</html>
